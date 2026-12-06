@@ -11,9 +11,12 @@ jobs:
         with:
           submodules: recursive
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with:
+          distribution: temurin
+          java-version: 17
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
+        with:
+          python-version: "3.11"
       - name: Free disk space
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk/2[0-8].*
@@ -22,11 +25,12 @@ jobs:
           echo '${{ secrets.API_KEYS }}' > API_KEYS
           keytool -genkeypair -keystore TMessagesProj/config/exteraGram.jks \
             -alias stalker -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass stalker123 -keypass stalker123 -dname "CN=Stalkergram"
+            -storepass stalker9103 -keypass stalker9103 -dname "CN=Stalkergram"
       - name: Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865"
+          SDKM=${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager
+          yes | $SDKM --licenses > /dev/null || true
+          $SDKM "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865"
       - name: Build
         run: ./gradlew :TMessagesProj:assembleFullArm64Debug --no-daemon
       - uses: actions/upload-artifact@v4
