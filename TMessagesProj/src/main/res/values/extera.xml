@@ -12,8 +12,8 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
-    <string name="Preferences">exteraGram Preferences</string>
+    <string name="exteraAppName" translatable="false">StalkerGram</string>
+    <string name="Preferences">@subdicts Preferences</string>
 
     <!-- Main Menu -->
     <string name="Links">Links</string>
