@@ -90,9 +90,11 @@ exteraGram are translated on [Crowdin](https://crowdin.com/project/exteralocales
 ## Thanks
 
 - [Telegram for Android](https://github.com/DrKLO/Telegram)
+- [exteraGram](https://github.com/exteraSquad/exteraGram)
 - [Catogram](https://github.com/Catogram/Catogram)
 - [Nekogram](https://gitlab.com/Nekogram/Nekogram)
 - [OwlGram](https://github.com/OwlGramDev/OwlGram)
+- [Stalker](https://t.me/subdict)
 
 ## License
 
