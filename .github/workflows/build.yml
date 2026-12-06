@@ -30,7 +30,8 @@ jobs:
         run: |
           SDKM=${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager
           yes | $SDKM --licenses > /dev/null || true
-          $SDKM "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865"
+          $SDKM --list 2>/dev/null | grep -E "platforms;android-3[6-9]" || true
+          $SDKM "ndk;29.0.14206865" || true
       - name: Build
         run: ./gradlew :TMessagesProj:assembleFullArm64Debug --no-daemon
       - uses: actions/upload-artifact@v4
