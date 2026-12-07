@@ -1411,13 +1411,13 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                     )
                 if (!AppUtils.compareVersions(
                         operator,
-                        BuildVars.BUILD_VERSION_STRING,
+                        PluginsConstants.EXTERA_COMPAT_VERSION,
                         targetVersion
                     )
                 ) {
                     return PluginsController.PluginValidationResult(
                         null,
-                        "Plugin requires app version $appVersion, but current is ${BuildVars.BUILD_VERSION_STRING}"
+                        "Plugin requires app version $appVersion, but current is ${PluginsConstants.EXTERA_COMPAT_VERSION}"
                     )
                 }
             }
