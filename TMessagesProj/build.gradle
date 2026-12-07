@@ -223,7 +223,7 @@ android {
             proguardFiles 'proguard-rules-full.pro'
             buildConfigField "boolean", "EXTERA_HOOK_EMBEDDED", "true"
             buildConfigField "int", "EXTERA_ANALYZER_APP_VERSION_CODE", APP_VERSION_CODE
-            buildConfigField "String", "EXTERA_COMPAT_VERSION", "\"$EXTERA_COMPAT_VERSION\""
+            buildConfigField "String", "EXTERA_COMPAT_VERSION", "\"${project.findProperty('EXTERA_COMPAT_VERSION') ?: '13.2.2'}\""
             externalNativeBuild {
                 cmake {
                     arguments "-DANDROID_STL=c++_shared", "-DEXTERA_HOOK_EMBEDDED=ON"
@@ -298,7 +298,7 @@ androidComponents {
         def baseVersionCode = android.defaultConfig.versionCode
 
         variant.outputs.each { output ->
-            output.outputFileName.set("stalkerGram-${appTypeFlavorName}-${buildTypePrefix}${abi}-${formattedDate}.apk")
+            output.outputFileName.set("exteraGram-${appTypeFlavorName}-${buildTypePrefix}${abi}-${formattedDate}.apk")
             output.versionCode.set(baseVersionCode * (isPmBuild == "true" ? 100 : 10) + abiVersionCode)
         }
     }
