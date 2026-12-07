@@ -13,6 +13,7 @@
 */
 
 package com.exteragram.messenger.plugins
+import org.telegram.messenger.BuildConfig
 
 
 class PluginsConstants private constructor() {
