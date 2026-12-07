@@ -18,7 +18,8 @@ import org.telegram.messenger.BuildConfig
 
 class PluginsConstants private constructor() {
     companion object {
-        const val PYTHON = "python"
+        const val PYTHON = "python" 
+        const val EXTERA_COMPAT_VERSION: String = BuildConfig.EXTERA_COMPAT_VERSION
 
         const val SEND_MESSAGE_HOOK = "send_message_hook"
         const val STRATEGY = "strategy"
