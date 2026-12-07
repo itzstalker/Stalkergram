@@ -518,10 +518,15 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 FileLog.e("Failed to initialize plugin_settings module", e)
             }
         }
+        if (!pluginsSafeMode) {
+            BundledPlugins.installMissing(getPluginsController())
+        }
 
         PipController.cleanup()
         loadPlugins(callback)
         checkDevServer()
+
+        
     }
 
     override fun checkDevServer() {
